@@ -1,0 +1,18 @@
+<?php
+session_start();
+
+function checkRole($requiredRole) {
+    if (!isset($_SESSION['role']) || $_SESSION['role'] !== $requiredRole) {
+        die("Access Denied");
+    }
+}
+?>
+<?php
+session_start();
+
+function checkRole($requiredRole) {
+    if (!isset($_SESSION['role']) || $_SESSION['role'] !== $requiredRole) {
+        die("Access Denied");
+    }
+}
+?>

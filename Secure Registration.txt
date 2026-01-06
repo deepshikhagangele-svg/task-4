@@ -1,0 +1,23 @@
+<?php
+require 'db.php';
+
+$name  = trim($_POST['name']);
+$email = trim($_POST['email']);
+$pass  = $_POST['password'];
+
+if (empty($name) || empty($email) || empty($pass)) {
+    die("All fields are required");
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    die("Invalid email format");
+}
+
+$hashedPassword = password_hash($pass, PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
+$stmt = $pdo->prepare($sql);
+$stmt->execute([$name, $email, $hashedPassword]);
+
+echo "Registration successful";
+?>
